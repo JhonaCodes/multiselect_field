@@ -1,3 +1,20 @@
+## 2.6.0
+### Bug Fixes
+- **List tiles inside the bottom sheet and drawer show their ink again.** The
+  shared selection list now sits on a transparent `Material`, so the tap
+  splash and highlight paint above the container's background color instead
+  of behind it. Flutter 3.50 asserts on that layout in debug builds ("ListTile
+  background color or ink splashes may be invisible"); apps no longer hit it.
+
+### Maintenance — Flutter 3.50
+- Replaced the deprecated `package:flutter/material.dart` imports with
+  `package:material_ui/material_ui.dart`, now a direct dependency.
+- Requires Dart `^3.14.0` and Flutter `>=3.50.0`. Older toolchains keep
+  resolving 2.5.0.
+- `alchemist ^0.15.0`; applied `dart fix` and the current `dart format` style.
+- Goldens regenerated for the Flutter 3.50 renderer (anti-aliasing differences
+  only; layouts unchanged).
+
 ## 2.5.0
 ### New Features
 - **Group headers render as non-interactive section labels.** On the Standard

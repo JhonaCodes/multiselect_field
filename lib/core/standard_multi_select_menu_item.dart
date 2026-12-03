@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:multiselect_field/core/multi_select.dart';
 import 'package:multiselect_field/core/standard_multi_select_extension.dart';
@@ -128,7 +128,10 @@ class StandardMultiSelectMenuItem<T> extends StatelessWidget {
               endIndent: 12,
               color: dividerColor,
             ),
-          if (isGroupingTitle) _buildGroupHeader(context) else _buildOption(context),
+          if (isGroupingTitle)
+            _buildGroupHeader(context)
+          else
+            _buildOption(context),
         ],
       ),
     );
@@ -161,8 +164,11 @@ class StandardMultiSelectMenuItem<T> extends StatelessWidget {
               selectAll: selectAllOption,
               isSelected: isSelected,
             )) {
-              (showTick: true, selectAll: false, isSelected: true) =>
-                Icon(Icons.check, color: selectedTickColor ?? Colors.green, size: 12),
+              (showTick: true, selectAll: false, isSelected: true) => Icon(
+                Icons.check,
+                color: selectedTickColor ?? Colors.green,
+                size: 12,
+              ),
               _ => null,
             },
         leadingIcon:
@@ -171,7 +177,10 @@ class StandardMultiSelectMenuItem<T> extends StatelessWidget {
                 ? Padding(
                     padding: const EdgeInsets.only(left: 15),
                     child: isSelected
-                        ? Icon(Icons.check_box, color: selectAllIconColor ?? Colors.green)
+                        ? Icon(
+                            Icons.check_box,
+                            color: selectAllIconColor ?? Colors.green,
+                          )
                         : const Icon(Icons.check_box_outline_blank),
                   )
                 : null),

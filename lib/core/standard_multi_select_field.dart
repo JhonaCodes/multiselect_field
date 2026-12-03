@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
@@ -428,9 +428,9 @@ class _StandardMultiSelectFieldState<T>
                                                   style:
                                                       widget
                                                           .textStyleSingleSelection ??
-                                                      Theme.of(
-                                                        context,
-                                                      ).textTheme.labelLarge,
+                                                      Theme.of(context)
+                                                          .textTheme
+                                                          .labelLarge,
                                                 );
                                         } else {
                                           return SizedBox.shrink();
@@ -471,9 +471,9 @@ class _StandardMultiSelectFieldState<T>
                                         menu.isOpen
                                             ? Icons.arrow_drop_up
                                             : Icons.arrow_drop_down,
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.secondary,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .secondary,
                                       ),
                                     )
                                   : widget.iconRight!(

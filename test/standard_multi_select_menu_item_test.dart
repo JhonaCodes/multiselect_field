@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:multiselect_field/core/multi_select.dart';
 import 'package:multiselect_field/core/standard_multi_select_menu_item.dart';
@@ -216,48 +216,47 @@ void main() {
       expect(find.byType(MenuItemButton), findsNothing);
     });
 
-    testWidgets(
-      'grouping title paints groupHeaderBackgroundColor as a band',
-      (tester) async {
-        await tester.pumpWidget(
-          _hostMenu(
-            children: [
-              StandardMultiSelectMenuItem<String>(
-                result: Choice<String>(null, 'Header'),
-                isGroupingTitle: true,
-                isSelected: false,
-                maxWidth: 200,
-                menuWidthBaseOnContent: false,
-                itemPadding: null,
-                selectedItemPadding: null,
-                closeOnActivate: false,
-                itemKey: null,
-                showSelectedTick: true,
-                selectAllOption: false,
-                buttonStyle: null,
-                selectedItemButtonStyle: null,
-                mergeSelectedStyle: false,
-                itemColor: null,
-                isMobile: false,
-                titleMenuStyle: null,
-                itemMenuStyle: null,
-                itemMenuButton: null,
-                onTap: () {},
-                groupHeaderBackgroundColor: const Color(0xFFEEEEEE),
-              ),
-            ],
-          ),
-        );
-        await _openMenu(tester);
+    testWidgets('grouping title paints groupHeaderBackgroundColor as a band', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _hostMenu(
+          children: [
+            StandardMultiSelectMenuItem<String>(
+              result: Choice<String>(null, 'Header'),
+              isGroupingTitle: true,
+              isSelected: false,
+              maxWidth: 200,
+              menuWidthBaseOnContent: false,
+              itemPadding: null,
+              selectedItemPadding: null,
+              closeOnActivate: false,
+              itemKey: null,
+              showSelectedTick: true,
+              selectAllOption: false,
+              buttonStyle: null,
+              selectedItemButtonStyle: null,
+              mergeSelectedStyle: false,
+              itemColor: null,
+              isMobile: false,
+              titleMenuStyle: null,
+              itemMenuStyle: null,
+              itemMenuButton: null,
+              onTap: () {},
+              groupHeaderBackgroundColor: const Color(0xFFEEEEEE),
+            ),
+          ],
+        ),
+      );
+      await _openMenu(tester);
 
-        expect(
-          find.byWidgetPredicate(
-            (w) => w is Container && w.color == const Color(0xFFEEEEEE),
-          ),
-          findsOneWidget,
-        );
-      },
-    );
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is Container && w.color == const Color(0xFFEEEEEE),
+        ),
+        findsOneWidget,
+      );
+    });
 
     testWidgets(
       'group header background is absent (transparent) when color is null',

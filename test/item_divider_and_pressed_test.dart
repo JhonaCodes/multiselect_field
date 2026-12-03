@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:multiselect_field/core/multi_select.dart';
 import 'package:multiselect_field/core/standard_multi_select_extension.dart';
@@ -22,7 +22,7 @@ void main() {
         wrap(
           MultiSelectField<String>(
             data: () => options,
-            onSelect: (_, __) {},
+            onSelect: (_, _) {},
             itemDividerColor: const Color(0xFF00FF00),
           ),
         ),
@@ -46,7 +46,7 @@ void main() {
         wrap(
           MultiSelectField<String>(
             data: () => options,
-            onSelect: (_, __) {},
+            onSelect: (_, _) {},
             menuWidthBaseOnContent: true,
             itemDividerColor: const Color(0xFF00FF00),
           ),
@@ -67,7 +67,7 @@ void main() {
     testWidgets('renders no dividers by default', (tester) async {
       await tester.pumpWidget(
         wrap(
-          MultiSelectField<String>(data: () => options, onSelect: (_, __) {}),
+          MultiSelectField<String>(data: () => options, onSelect: (_, _) {}),
         ),
       );
 
@@ -86,7 +86,7 @@ void main() {
             data: () => options,
             defaultData: [const Choice('1', 'Option 1')],
             singleSelection: true,
-            onSelect: (_, __) {},
+            onSelect: (_, _) {},
             showSelectedTick: false,
             selectedItemMenuStyle: const TextStyle(fontWeight: FontWeight.w600),
           ),

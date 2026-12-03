@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A custom [SearchMultiselectField] widget that provides a search bar
 /// with specific styling for use in multi-select fields.

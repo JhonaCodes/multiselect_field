@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:multiselect_field/core/multi_select.dart';
 
@@ -46,68 +46,73 @@ class SelectionContent<T> extends StatelessWidget {
 
     final choices = data!();
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (selectAllOption && choices.isNotEmpty)
-          ListTile(
-            leading: Checkbox(
-              value: selectAllActive,
-              onChanged: (_) => onToggleSelectAll(),
-            ),
-            title: const Text('All'),
-            dense: true,
-            onTap: onToggleSelectAll,
-          ),
-        ...choices.where((c) => c.value.isNotEmpty).map((choice) {
-          final isGroupTitle = choice.key == null || choice.key!.isEmpty;
-
-          if (isGroupTitle) {
-            return Padding(
-              padding:
-                  titleMenuPadding ??
-                  const EdgeInsets.only(left: 16, top: 12, bottom: 4),
-              child: Text(
-                choice.value,
-                style:
-                    titleMenuStyle ??
-                    Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+    // A transparent Material right above the tiles: callers place this list
+    // inside containers with a background color, which would otherwise hide
+    // the ListTile ink splashes painted on a Material further up.
+    return Material(
+      type: .transparency,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (selectAllOption && choices.isNotEmpty)
+            ListTile(
+              leading: Checkbox(
+                value: selectAllActive,
+                onChanged: (_) => onToggleSelectAll(),
               ),
-            );
-          }
+              title: const Text('All'),
+              dense: true,
+              onTap: onToggleSelectAll,
+            ),
+          ...choices.where((c) => c.value.isNotEmpty).map((choice) {
+            final isGroupTitle = choice.key == null || choice.key!.isEmpty;
 
-          final itemStyle =
-              itemMenuStyle ?? Theme.of(context).textTheme.bodyMedium;
-          final selected = isSelected(choice);
+            if (isGroupTitle) {
+              return Padding(
+                padding:
+                    titleMenuPadding ??
+                    const EdgeInsets.only(left: 16, top: 12, bottom: 4),
+                child: Text(
+                  choice.value,
+                  style:
+                      titleMenuStyle ??
+                      Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+              );
+            }
 
-          if (singleSelection) {
+            final itemStyle =
+                itemMenuStyle ?? Theme.of(context).textTheme.bodyMedium;
+            final selected = isSelected(choice);
+
+            if (singleSelection) {
+              return ListTile(
+                leading: Icon(
+                  selected
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked,
+                  color: selected ? Theme.of(context).primaryColor : null,
+                ),
+                title: Text(choice.value, style: itemStyle),
+                dense: true,
+                onTap: () => onToggleSelection(choice),
+              );
+            }
+
             return ListTile(
-              leading: Icon(
-                selected
-                    ? Icons.radio_button_checked
-                    : Icons.radio_button_unchecked,
-                color: selected ? Theme.of(context).primaryColor : null,
+              leading: Checkbox(
+                value: selected,
+                onChanged: (_) => onToggleSelection(choice),
               ),
               title: Text(choice.value, style: itemStyle),
               dense: true,
               onTap: () => onToggleSelection(choice),
             );
-          }
-
-          return ListTile(
-            leading: Checkbox(
-              value: selected,
-              onChanged: (_) => onToggleSelection(choice),
-            ),
-            title: Text(choice.value, style: itemStyle),
-            dense: true,
-            onTap: () => onToggleSelection(choice),
-          );
-        }),
-      ],
+          }),
+        ],
+      ),
     );
   }
 }

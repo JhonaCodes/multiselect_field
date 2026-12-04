@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:multiselect_field/core/multi_select.dart';
 import 'package:multiselect_field/core/standard_multi_select_field.dart';

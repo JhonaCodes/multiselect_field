@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:multiselect_field/core/multi_select.dart';
 
 /// Extends [BuildContext] with style resolution methods for

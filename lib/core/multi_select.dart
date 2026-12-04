@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:multiselect_field/core/standard_multi_select_field.dart';
 import 'package:multiselect_field/core/chip_multi_select_field.dart';
@@ -67,6 +67,7 @@ abstract class MultiSelectField<T> extends StatefulWidget {
     Widget Function(Choice<T> choice)? itemMenuButton,
     TextStyle? titleMenuStyle,
     TextStyle? itemMenuStyle,
+    TextStyle? selectedItemMenuStyle,
     String? label,
     TextStyle? textStyleLabel,
     Widget Function(String label)? labelBuilder,
@@ -75,11 +76,17 @@ abstract class MultiSelectField<T> extends StatefulWidget {
     Widget? Function(Choice<T> choice, bool isSelected)? menuLeadingIcon,
     Widget? Function(Choice<T> choice, bool isSelected)? menuTrailingIcon,
     ItemColor? itemColor,
+    Color? itemDividerColor,
+    Color? pressedColor,
     ScrollbarConfig? scrollbarConfig,
     bool staticLabel,
     double iconSpacing,
     FieldWidth? fieldWidth,
     bool closeOnSelect,
+    Color? groupHeaderBackgroundColor,
+    EdgeInsetsGeometry? groupHeaderPadding,
+    Color? selectedTickColor,
+    Color? selectAllIconColor,
   }) = StandardMultiSelectField<T>;
 
   /// Creates a compact chip-style [MultiSelectField].
